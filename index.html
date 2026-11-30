@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dago Creator AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px;
+  background: #10121a;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+main {
+  max-width: 750px;
+  margin: 35px auto;
+}
+h1 { color: #a78bfa; }
+p { color: #b8bac7; line-height: 1.6; }
+.card {
+  background: #1c2030;
+  border: 1px solid #34394d;
+  border-radius: 15px;
+  padding: 22px;
+  margin: 20px 0;
+}
+label { display: block; margin: 15px 0 8px; }
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #454b60;
+  background: #111522;
+  color: white;
+  font-size: 16px;
+}
+button {
+  margin-top: 18px;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #8b5cf6;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: #7043d0; }
+#resultado {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  color: #eee;
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Dago Creator AI</h1>
+  <p>Tu asistente creativo para desarrollar ideas,
+  títulos y guiones para redes sociales.</p>
+
+  <section class="card">
+    <h2>Generador de contenido</h2>
+
+    <label for="tema">¿De qué quieres hablar?</label>
+    <input id="tema" placeholder="Ej. Inteligencia artificial">
+
+    <label for="red">Selecciona tu plataforma</label>
+    <select id="red">
+      <option>TikTok</option>
+      <option>Instagram</option>
+      <option>YouTube</option>
+      <option>Facebook</option>
+    </select>
+
+    <label for="tipo">¿Qué quieres crear?</label>
+    <select id="tipo">
+      <option value="idea">Ideas para videos</option>
+      <option value="guion">Un guion</option>
+      <option value="titulo">Títulos atractivos</option>
+      <option value="descripcion">Una descripción</option>
+    </select>
+
+    <button onclick="crearContenido()">Generar contenido</button>
+  </section>
+
+  <section class="card">
+    <h2>Tu resultado</h2>
+    <p id="resultado">Aquí aparecerá tu contenido creativo.</p>
+    <button onclick="copiarResultado()">Copiar resultado</button>
+  </section>
+  <p>Primera versión de Dago Creator AI.</p>
+</main>
+
+<script>
+function crearContenido() {
+  const tema = document.getElementById("tema").value.trim();
+  const red = document.getElementById("red").value;
+  const tipo = document.getElementById("tipo").value;
+  const salida = document.getElementById("resultado");
+
+  if (!tema) {
+    salida.textContent = "Primero escribe un tema.";
+    return;
+  }
+
+  const resultados = {
+    idea: `5 ideas para hablar de ${tema} en ${red}:
+
+1. Lo que nadie te cuenta sobre ${tema}.
+2. 3 errores comunes relacionados con ${tema}.
+3. Cómo empezar desde cero con ${tema}.
+4. Mitos y verdades sobre ${tema}.
+5. Mi experiencia y opinión sobre ${tema}.`,
+
+    guion: `GUION PARA ${red.toUpperCase()}
+
+TEMA: ${tema}
+
+INTRODUCCIÓN:
+¿Sabías que hay algo sobre ${tema} que deberías conocer?
+
+DESARROLLO:
+Hoy vamos a descubrir tres aspectos importantes de ${tema}.
+Explica cada uno con ejemplos y experiencias propias.
+
+CIERRE:
+¿Qué opinas sobre ${tema}?
+Déjame tu comentario y comparte este contenido.`,
+
+    titulo: `Títulos para ${red}:
+
+1. La verdad sobre ${tema}.
+2. Lo que debes saber antes de empezar con ${tema}.
+3. 5 cosas que nadie te explica sobre ${tema}.
+4. ¿Estamos entendiendo mal ${tema}?
+5. Mi opinión sobre ${tema}.`,
+
+    descripcion: `Hoy hablamos de ${tema}.
+
+Una reflexión, nuevas ideas y contenido para aprender
+y compartir.
+
+¿Qué piensas tú? Te leo en los comentarios.
+
+#${tema.replace(/\s+/g, "")} #CreadoresDeContenido #${red}`
+  };
+
+  salida.textContent = resultados[tipo];
+}
+
+function copiarResultado() {
+  const texto = document.getElementById("resultado").textContent;
+  if (!texto || texto === "Aquí aparecerá tu contenido creativo.") return;
+  navigator.clipboard.writeText(texto)
+    .then(() => alert("¡Contenido copiado!"))
+    .catch(() => alert("No se pudo copiar. Selecciona el texto manualmente."));
+}
+</script>
+</body>
+</html>
